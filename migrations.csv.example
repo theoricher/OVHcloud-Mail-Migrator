@@ -1,0 +1,29 @@
+# OVH Mail Migrator - CSV template
+# Remove this comment line before use.
+# Lines starting with # are ignored by the script.
+#
+# Server types available: Imap, Exchange, Office365, OvhMailHosting, OvhMxPlan, Gmail, ...
+# Run: python migrate.py --list-providers  to see all valid types
+#
+# Columns:
+#   src_type        : Source server type (required)
+#   src_url         : Source server URL (leave empty if locked by provider)
+#   src_mail        : Source email address (required)
+#   src_admin       : Source admin email (leave empty if not applicable)
+#   src_password    : Source account password (required)
+#   dst_type        : Destination server type (required)
+#   dst_url         : Destination server URL (leave empty if locked by provider)
+#   dst_mail        : Destination email address (required)
+#   dst_admin       : Destination admin email (leave empty if not applicable)
+#   dst_password    : Destination account password (required)
+#   planned_date    : ISO 8601 datetime for scheduled migration, e.g. 2025-01-15T08:00:00 (leave empty = immediate)
+#   migrate_mail    : true/false (default: true)
+#   migrate_contacts: true/false (default: true)
+#   migrate_calendar: true/false (default: true)
+#   migrate_tasks   : true/false (default: false)
+#   migrate_rules   : true/false (default: false)
+#   migrate_oof     : true/false (default: false)
+src_type,src_url,src_mail,src_admin,src_password,dst_type,dst_url,dst_mail,dst_admin,dst_password,planned_date,migrate_mail,migrate_contacts,migrate_calendar,migrate_tasks,migrate_rules,migrate_oof
+Imap,imap.example.com,alice@example.com,,alice_old_pass,OvhMailHosting,,alice@newdomain.com,,alice_new_pass,,true,true,true,false,false,false
+Imap,imap.example.com,bob@example.com,,bob_old_pass,OvhMailHosting,,bob@newdomain.com,,bob_new_pass,2025-02-01T06:00:00,true,false,false,false,false,false
+Exchange,outlook.example.com,carol@example.com,admin@example.com,carol_old_pass,Office365,,carol@company.onmicrosoft.com,,carol_new_pass,,true,true,true,true,true,true
